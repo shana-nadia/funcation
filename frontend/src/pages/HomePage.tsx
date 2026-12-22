@@ -2,6 +2,6 @@ import './HomePage.css';
 
 export function HomePage() {
     return (
-        <p>Hello world!</p>
+        <button>Add trip</button>
     );
 };
