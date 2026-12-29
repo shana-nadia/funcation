@@ -9,7 +9,8 @@ export function TripCard({ trip }: TripCardProps) {
     return (
         <>
             <p>{trip.name}</p>
-            <p>{trip.start_date}-{trip.end_date}</p>
+            <p>{trip.start_date} to {trip.end_date}</p>
+            <p>{trip.country}</p>
         </>
     );
 }
