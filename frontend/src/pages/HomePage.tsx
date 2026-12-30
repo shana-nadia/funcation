@@ -34,6 +34,10 @@ export function HomePage() {
         setShowAddTripForm(false);
     }
 
+    function handleTripDeleted(deletedTripId: number) {
+        setTrips(prev => prev.filter(trip => trip.id !== deletedTripId));
+    }
+
     function handleAddTrip() {
         setShowAddTripForm(prev => !prev);
     }
@@ -47,7 +51,7 @@ export function HomePage() {
                 </div>)}
             {trips.map((trip) => {
                 return (
-                    <TripCard key={trip.id} trip={trip} />
+                    <TripCard key={trip.id} trip={trip} onTripDeleted={handleTripDeleted}/>
                 )
             })}
         </div>
