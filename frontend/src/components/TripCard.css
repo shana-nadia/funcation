@@ -7,3 +7,14 @@
     margin: 10px 10px;
     padding: 10px 20px;
 }
+
+.trip-menu-button {
+    background-color: inherit;
+    border: none;
+}
+
+.trip-menu-button-container {
+    display: flex;
+    justify-content: end;
+    width: 100%;
+}

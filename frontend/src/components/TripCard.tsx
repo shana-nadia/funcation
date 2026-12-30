@@ -61,7 +61,9 @@ export function TripCard({ trip, onTripDeleted }: TripCardProps) {
 
     return (
         <div className="trip-card">
-            <button onClick={handleShowMenu}>⋮</button>
+            <div className="trip-menu-button-container">
+                <button onClick={handleShowMenu} className="trip-menu-button">⋮</button>
+            </div>
             {showMenu && (
                 <div className="trip-menu">
                     <button className="edit-trip-button" onClick={handleEditTrip}>Edit Trip</button>

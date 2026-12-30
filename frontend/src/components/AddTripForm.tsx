@@ -50,7 +50,7 @@ export function AddTripForm({ onTripCreated }: AddTripFormProps) {
                 <option value="China">China</option>
                 <option value="Indonesia">Indonesia</option>
             </select>
-            <button type="submit">Create Trip</button>
+            <button type="submit" className="create-trip-button">Create Trip</button>
         </form>
     );
 }

@@ -3,9 +3,11 @@ body {
   font-weight: 400;
   font-style: normal;
   background-color: rgb(219, 195, 193);
+  color: #574240;
   margin: 0;
 }
 
 button, input, select {
   font: inherit;
+  color: inherit;
 }
