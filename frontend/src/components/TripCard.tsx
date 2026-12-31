@@ -56,14 +56,14 @@ export function TripCard({ trip, onTripDeleted, onTripSaved }: TripCardProps) {
         <div className="trip-card">
             <div className="trip-menu-button-container">
                 <button onClick={toggleShowMenu} className="trip-menu-button">⋮</button>
+                {showMenu && (
+                    <div className="trip-menu">
+                        <button className="edit-trip-button" onClick={openEditTripForm}>Edit Trip</button>
+                        <button className="delete-trip-button" onClick={handleDeleteTrip}>Delete Trip</button>
+                    </div>
+                )}
             </div>
-            {showMenu && (
-                <div className="trip-menu">
-                    <button className="edit-trip-button" onClick={openEditTripForm}>Edit Trip</button>
-                    <button className="delete-trip-button" onClick={handleDeleteTrip}>Delete Trip</button>
-                </div>
-            )}
-            {showEditTripForm && <TripForm trip={trip} onTripSaved={handleTripSaved}/>}
+            {showEditTripForm && <TripForm trip={trip} onTripSaved={handleTripSaved} />}
             {!showEditTripForm && (
                 <>
                     <p>{trip.name}</p>

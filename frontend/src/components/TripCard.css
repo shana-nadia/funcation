@@ -17,4 +17,35 @@
     display: flex;
     justify-content: end;
     width: 100%;
+    position: relative;
+}
+
+.trip-menu {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    display: flex;
+    flex-direction: column;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.trip-menu button {
+    border: none;
+    padding: 10px 12px;
+    cursor: pointer;
+    text-align: left;
+}
+
+.trip-menu button:hover {
+    background-color: #f2f2f2;
+}
+
+.delete-trip-button {
+    color: #c0392b;
+}
+
+.trip-menu .edit-trip-button {
+    border-bottom: 1px solid black;
 }
