@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { API_BASE_URL } from '../config';
 import type { Trip } from '../types/trip';
 import { TripCard } from '../components/TripCard';
-import { AddTripForm } from '../components/AddTripForm';
+import { TripForm } from '../components/TripForm';
 import './HomePage.css';
 
 export function HomePage() {
@@ -34,24 +34,37 @@ export function HomePage() {
         setShowAddTripForm(false);
     }
 
+    function handleTripEdited(editedTrip: Trip) {
+        setTrips(prev => 
+            prev.map(trip => 
+                trip.id === editedTrip.id ? editedTrip : trip
+            )
+        );
+    }
+
     function handleTripDeleted(deletedTripId: number) {
         setTrips(prev => prev.filter(trip => trip.id !== deletedTripId));
     }
 
-    function handleAddTrip() {
+    function toggleAddTrip() {
         setShowAddTripForm(prev => !prev);
     }
 
     return (
         <div className="trips-container">
-            <button onClick={handleAddTrip} className="add-trip-button">Add trip</button>
+            <button onClick={toggleAddTrip} className="add-trip-button">Add trip</button>
             {showAddTripForm && (
                 <div>
-                    <AddTripForm onTripCreated={handleTripCreated}/>
+                    <TripForm onTripSaved={handleTripCreated}/>
                 </div>)}
             {trips.map((trip) => {
                 return (
-                    <TripCard key={trip.id} trip={trip} onTripDeleted={handleTripDeleted}/>
+                    <TripCard 
+                        key={trip.id}
+                        trip={trip}
+                        onTripDeleted={handleTripDeleted}
+                        onTripSaved={handleTripEdited}
+                    />
                 )
             })}
         </div>
