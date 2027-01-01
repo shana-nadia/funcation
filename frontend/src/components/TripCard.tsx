@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Link } from 'react-router';
 import type { Trip } from '../types/trip';
 import { API_BASE_URL } from '../config';
 import { TripForm } from './TripForm';
@@ -46,8 +47,8 @@ export function TripCard({ trip, onTripDeleted, onTripSaved }: TripCardProps) {
         setShowEditTripForm(prev => !prev);
     }
 
-    function handleTripSaved() {
-        onTripSaved(trip);
+    function handleTripSaved(savedTrip: Trip) {
+        onTripSaved(savedTrip);
         setShowMenu(false);
         setShowEditTripForm(false);
     }
@@ -66,7 +67,7 @@ export function TripCard({ trip, onTripDeleted, onTripSaved }: TripCardProps) {
             {showEditTripForm && <TripForm trip={trip} onTripSaved={handleTripSaved} />}
             {!showEditTripForm && (
                 <>
-                    <p>{trip.name}</p>
+                    <Link to={`/trips/${trip.id}`}>{trip.name}</Link>
                     <p>{trip.start_date} to {trip.end_date}</p>
                     <p>{trip.country}</p>
                 </>
