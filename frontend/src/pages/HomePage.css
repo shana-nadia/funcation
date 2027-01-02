@@ -5,8 +5,9 @@
 }
 
 .add-trip-button {
-    border-radius: 5px;
+    border-radius: 20px;
     border: none;
     background-color: #574240;
     color: #D19F9C;
+    padding: 5px 10px;
 }

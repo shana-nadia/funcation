@@ -3,6 +3,7 @@ import { Link } from 'react-router';
 import type { Trip } from '../types/trip';
 import { API_BASE_URL } from '../config';
 import { TripForm } from './TripForm';
+import { formatDateRange } from '../utils/date';
 import './TripCard.css';
 
 interface TripCardProps {
@@ -66,11 +67,11 @@ export function TripCard({ trip, onTripDeleted, onTripSaved }: TripCardProps) {
             </div>
             {showEditTripForm && <TripForm trip={trip} onTripSaved={handleTripSaved} />}
             {!showEditTripForm && (
-                <>
-                    <Link to={`/trips/${trip.id}`}>{trip.name}</Link>
-                    <p>{trip.start_date} to {trip.end_date}</p>
+                <div className="trip-info">
+                    <Link to={`/trips/${trip.id}`} className="trip-name">{trip.name}</Link>
+                    <p>{formatDateRange(trip.start_date, trip.end_date)}</p>
                     <p>{trip.country}</p>
-                </>
+                </div>
             )}
         </div>
     );

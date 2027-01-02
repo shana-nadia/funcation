@@ -52,7 +52,7 @@ export function HomePage() {
 
     return (
         <div className="trips-container">
-            <button onClick={toggleAddTrip} className="add-trip-button">Add trip</button>
+            <button onClick={toggleAddTrip} className="add-trip-button">Add trip +</button>
             {showAddTripForm && (
                 <div>
                     <TripForm onTripSaved={handleTripCreated}/>
